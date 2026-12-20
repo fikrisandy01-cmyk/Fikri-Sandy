@@ -20,320 +20,149 @@
             --dark: #202124;
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', Arial, sans-serif;
-            margin: 0;
-            background: #f8f9fa;
-            color: var(--dark);
-        }
-
-        /* HEADER */
+        body { font-family: 'Inter', sans-serif; margin: 0; background: #f8f9fa; color: var(--dark); }
+        
         #top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1001;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 30px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1001;
         }
 
-        /* LOGO S-TRACK PRO */
-        .brand-name {
+        /* LOGO S-TRACK PRO - SUPERMAN STYLE */
+        .brand-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .brand-logo {
-            width: 48px;
-            height: 48px;
-            background: #073b85;
-            clip-path: polygon(
-                50% 0%,
-                100% 15%,
-                88% 72%,
-                50% 100%,
-                12% 72%,
-                0% 15%
-            );
+        .superman-logo {
+            width: 46px;
+            height: 46px;
+            background: #063b83;
+            clip-path: polygon(50% 0%, 100% 15%, 88% 72%, 50% 100%, 12% 72%, 0% 15%);
             display: flex;
             align-items: center;
             justify-content: center;
             filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
         }
 
-        .brand-logo-inner {
-            width: 39px;
-            height: 39px;
+        .superman-logo-inner {
+            width: 38px;
+            height: 38px;
             background: linear-gradient(180deg, #ffe600, #ffb900);
-            clip-path: polygon(
-                50% 0%,
-                100% 15%,
-                88% 72%,
-                50% 100%,
-                12% 72%,
-                0% 15%
-            );
+            clip-path: polygon(50% 0%, 100% 15%, 88% 72%, 50% 100%, 12% 72%, 0% 15%);
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
         }
 
-        .brand-logo span {
+        .superman-logo span {
             color: #e00000;
             font-size: 31px;
-            font-weight: 1000;
-            font-family: Impact, Arial Black, sans-serif;
+            font-weight: 900;
+            font-family: Impact, "Arial Black", sans-serif;
             font-style: italic;
-            text-shadow: 1px 2px 0 #990000;
+            text-shadow: 1px 2px 0px #990000;
             line-height: 1;
             transform: skew(-8deg);
         }
 
-        .brand-name h2 {
+        .brand-container h2 {
             margin: 0;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
-            letter-spacing: 0.5px;
-            color: #202124;
+            color: var(--dark);
         }
 
-        .brand-name h2 span {
+        .brand-container h2 span {
             font-weight: 300;
             color: var(--primary);
         }
 
-        /* ENGINE STATUS */
         #engine-badge {
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: 0.3s;
+            padding: 10px 25px; border-radius: 50px; font-weight: bold;
+            display: flex; align-items: center; gap: 10px; transition: 0.3s;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
+        .bg-on { background: var(--success); color: white; }
+        .bg-off { background: var(--danger); color: white; }
 
-        .bg-on {
-            background: var(--success);
-            color: white;
+        #map { height: 450px; width: 100%; z-index: 1; border-bottom: 5px solid var(--primary); }
+
+        .container { padding: 30px; max-width: 1200px; margin: auto; }
+        .card { 
+            background: white; border-radius: 20px; padding: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px;
         }
 
-        .bg-off {
-            background: var(--danger);
-            color: white;
-        }
-
-        /* MAP */
-        #map {
-            height: 450px;
-            width: 100%;
-            z-index: 1;
-            border-bottom: 5px solid var(--primary);
-        }
-
-        /* CONTENT */
-        .container {
-            padding: 30px;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .card {
-            background: white;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
-        }
-
-        /* TABLE */
-        .table-container {
-            overflow-x: auto;
-            margin-top: 20px;
-            border-radius: 12px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 800px;
-        }
-
-        th {
-            background: #f1f3f4;
-            color: #5f6368;
-            padding: 15px;
-            text-align: left;
-            font-size: 13px;
-            text-transform: uppercase;
-        }
-
-        td {
-            padding: 18px 15px;
-            border-bottom: 1px solid #f1f3f4;
-            font-size: 14px;
-        }
-
-        /* GPS MARKER */
+        .table-container { overflow-x: auto; margin-top: 20px; border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th { background: #f1f3f4; color: #5f6368; padding: 15px; text-align: left; font-size: 13px; text-transform: uppercase; }
+        td { padding: 18px 15px; border-bottom: 1px solid #f1f3f4; font-size: 14px; }
+        
         .modern-marker {
-            width: 25px;
-            height: 25px;
-            background: var(--primary);
-            border: 4px solid white;
-            border-radius: 50%;
+            width: 25px; height: 25px; background: var(--primary);
+            border: 4px solid white; border-radius: 50%;
             box-shadow: 0 0 20px rgba(26, 115, 232, 0.8);
-            position: relative;
-            animation: pulse 1.5s infinite;
+            position: relative; animation: pulse 1.5s infinite;
         }
-
         @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.7);
-            }
-            70% {
-                box-shadow: 0 0 0 15px rgba(26, 115, 232, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(26, 115, 232, 0);
-            }
+            0% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(26, 115, 232, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0); }
         }
 
-        /* MAP BUTTON */
         .btn-action {
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: bold;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            padding: 8px 16px; border-radius: 8px; text-decoration: none;
+            font-size: 12px; font-weight: bold; transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 5px;
         }
+        .btn-maps { background: #e8f0fe; color: var(--primary); }
+        .btn-maps:hover { background: var(--primary); color: white; }
 
-        .btn-maps {
-            background: #e8f0fe;
-            color: var(--primary);
-        }
-
-        .btn-maps:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* FOOTER */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            color: #888;
-            font-size: 12px;
-        }
-
-        /* RESPONSIVE */
         @media (max-width: 600px) {
-            #top-bar {
-                padding: 12px 15px;
-            }
-
-            .brand-logo {
-                width: 40px;
-                height: 40px;
-            }
-
-            .brand-logo-inner {
-                width: 33px;
-                height: 33px;
-            }
-
-            .brand-logo span {
-                font-size: 26px;
-            }
-
-            .brand-name h2 {
-                font-size: 18px;
-            }
-
-            #engine-badge {
-                padding: 9px 12px;
-                font-size: 11px;
-                gap: 6px;
-            }
-
-            #map {
-                height: 350px;
-            }
-
-            .container {
-                padding: 15px;
-            }
-
-            .card {
-                padding: 18px;
-            }
+            #top-bar { padding: 12px 15px; }
+            .superman-logo { width: 40px; height: 40px; }
+            .superman-logo-inner { width: 33px; height: 33px; }
+            .superman-logo span { font-size: 26px; }
+            .brand-container h2 { font-size: 17px; }
+            #engine-badge { padding: 9px 12px; font-size: 11px; gap: 6px; }
         }
     </style>
 </head>
-
 <body>
 
-    <!-- HEADER -->
     <div id="top-bar">
+        <div class="brand-container">
 
-        <div class="brand-name">
-
-            <div class="brand-logo">
-                <div class="brand-logo-inner">
+            <!-- LOGO S BERGAYA SUPERMAN -->
+            <div class="superman-logo">
+                <div class="superman-logo-inner">
                     <span>S</span>
                 </div>
             </div>
 
-            <h2>
-                S-Track <span>Pro</span>
-            </h2>
+            <!-- NAMA APLIKASI -->
+            <h2>S-Track <span>Pro</span></h2>
 
         </div>
 
         <div id="engine-badge" class="bg-off">
-            <i class="fas fa-power-off"></i>
-            <span id="status-text">ENGINE OFF</span>
+            <i class="fas fa-power-off"></i> <span id="status-text">ENGINE OFF</span>
         </div>
-
     </div>
 
-    <!-- GPS MAP -->
     <div id="map"></div>
 
-    <!-- HISTORY -->
     <div class="container">
-
         <div class="card">
-
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-
-                <h3 style="margin:0;">
-                    <i class="fas fa-history" style="margin-right:10px;"></i>
-                    Riwayat Aktivitas
-                </h3>
-
-                <span id="data-count" style="font-size:12px; color:#888;">
-                    0 Records
-                </span>
-
+            <div style="display:flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin:0;"><i class="fas fa-history" style="margin-right:10px;"></i> Riwayat Aktivitas</h3>
+                <span id="data-count" style="font-size:12px; color: #888;">0 Records</span>
             </div>
-
+            
             <div class="table-container">
-
                 <table id="historyTable">
-
                     <thead>
                         <tr>
                             <th>Waktu & Tanggal</th>
@@ -342,219 +171,87 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
-
                     <tbody id="tableBody"></tbody>
-
                 </table>
-
             </div>
-
         </div>
-
-    </div>
-
-    <!-- FOOTER -->
-    <div class="footer">
-        © 2026 S-Track Pro - Realtime Vehicle Monitoring System
     </div>
 
     <script>
-
-        // FIREBASE CONFIGURATION
         const firebaseConfig = {
             apiKey: "AIzaSyB0AtXsHwLX2Up5vbZeqKCTRT6IjDl0BTg",
             databaseURL: "https://monitoring-kendaraan-iot-997ad-default-rtdb.asia-southeast1.firebasedatabase.app",
         };
-
         firebase.initializeApp(firebaseConfig);
-
         const db = firebase.database();
 
-
-        // INITIALIZE MAP
-        var map = L.map('map', {
-            zoomControl: false
-        }).setView([-6.2088, 106.8456], 15);
-
-        L.control.zoom({
-            position: 'bottomright'
-        }).addTo(map);
-
+        var map = L.map('map', {zoomControl: false}).setView([-6.2088, 106.8456], 15);
+        L.control.zoom({position: 'bottomright'}).addTo(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-
-        // GPS MARKER
         var modernIcon = L.divIcon({
             className: 'custom-div-icon',
             html: "<div class='modern-marker'></div>",
-            iconSize: [30, 30],
-            iconAnchor: [15, 15]
+            iconSize: [30, 30], iconAnchor: [15, 15]
         });
+        var marker = L.marker([-6.2088, 106.8456], {icon: modernIcon}).addTo(map).bindPopup("<b>Menunggu GPS...</b>");
 
-        var marker = L.marker(
-            [-6.2088, 106.8456],
-            { icon: modernIcon }
-        ).addTo(map).bindPopup("<b>Menunggu GPS...</b>");
-
-
-        // ENGINE STATUS MONITORING
         db.ref('monitoring_kendaraan/engine/status').on('value', (snap) => {
-
             const val = snap.val() || "OFF";
-
             const badge = document.getElementById('engine-badge');
             const text = document.getElementById('status-text');
-
             text.innerText = "ENGINE " + val;
-
-            badge.className = (val === "ON")
-                ? "bg-on"
-                : "bg-off";
-
+            badge.className = (val === "ON") ? "bg-on" : "bg-off";
         });
 
-
-        // GET ADDRESS FROM GPS COORDINATES
         async function fetchAddress(lat, lon) {
-
             try {
-
-                const res = await fetch(
-                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
-                );
-
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
                 const d = await res.json();
-
-                return d.display_name
-                    .split(',')
-                    .slice(0, 4)
-                    .join(',');
-
-            } catch (e) {
-
-                return "Alamat Tidak Terjangkau";
-
-            }
-
+                return d.display_name.split(',').slice(0,4).join(',');
+            } catch (e) { return "Alamat Tidak Terjangkau"; }
         }
 
-
-        // REALTIME GPS LOCATION
         db.ref('monitoring_kendaraan/live_location').on('value', async (snap) => {
-
             const data = snap.val();
-
-            if (data && data.latitude != 0) {
-
-                const pos = [
-                    data.latitude,
-                    data.longitude
-                ];
-
+            if(data && data.latitude != 0) {
+                const pos = [data.latitude, data.longitude];
                 marker.setLatLng(pos);
-
                 map.panTo(pos);
-
-                const addr = await fetchAddress(
-                    data.latitude,
-                    data.longitude
-                );
-
+                const addr = await fetchAddress(data.latitude, data.longitude);
                 marker.getPopup().setContent(`
-
                     <div style="padding:5px;">
-
-                        <b style="color:var(--primary)">
-                            (A2111AC) Vietnam Style 🇻🇳
-                        </b>
-
-                        <br>
-
-                        <small>${data.timestamp}</small>
-
-                        <br>
-
+                        <b style="color:var(--primary)">(A2111AC) Vietnam Style 🇻🇳</b><br>
+                        <small>${data.timestamp}</small><br>
                         <hr style="border:0; border-top:1px solid #eee; margin:5px 0;">
-
-                        <span style="font-size:11px;">
-                            ${addr}
-                        </span>
-
+                        <span style="font-size:11px;">${addr}</span>
                     </div>
-
                 `).update();
-
             }
-
         });
 
-
-        // VEHICLE ACTIVITY HISTORY
         let count = 0;
-
         db.ref('monitoring_kendaraan/history').on('child_added', async (snap) => {
-
             const d = snap.val();
-
             count++;
-
-            document.getElementById('data-count').innerText =
-                count + " Records";
-
-            const addr = await fetchAddress(
-                d.latitude,
-                d.longitude
-            );
-
+            document.getElementById('data-count').innerText = count + " Records";
+            const addr = await fetchAddress(d.latitude, d.longitude);
+            
             const row = `
-
                 <tr>
-
+                    <td><b>${d.timestamp.split(' ')[0]}</b><br><small>${d.timestamp.split(' ').slice(1).join(' ')}</small></td>
+                    <td style="max-width:300px;">${addr}</td>
+                    <td style="color:#666; font-family:monospace;">${d.latitude.toFixed(5)}, ${d.longitude.toFixed(5)}</td>
                     <td>
-                        <b>${d.timestamp.split(' ')[0]}</b>
-                        <br>
-                        <small>
-                            ${d.timestamp.split(' ').slice(1).join(' ')}
-                        </small>
-                    </td>
-
-                    <td style="max-width:300px;">
-                        ${addr}
-                    </td>
-
-                    <td style="color:#666; font-family:monospace;">
-                        ${d.latitude.toFixed(5)},
-                        ${d.longitude.toFixed(5)}
-                    </td>
-
-                    <td>
-
-                        <a
-                            href="https://www.google.com/maps?q=${d.latitude},${d.longitude}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-action btn-maps"
-                        >
-
-                            <i class="fas fa-external-link-alt"></i>
-                            Buka Maps
-
+                        <a href="https://www.google.com/maps?q=${d.latitude},${d.longitude}" target="_blank" class="btn-action btn-maps">
+                            <i class="fas fa-external-link-alt"></i> Buka Maps
                         </a>
-
                     </td>
-
-                </tr>
-
-            `;
-
-            document.getElementById('tableBody')
-                .insertAdjacentHTML('afterbegin', row);
-
+                </tr>`;
+            document.getElementById('tableBody').insertAdjacentHTML('afterbegin', row);
         });
-
     </script>
-
 </body>
 </html>
